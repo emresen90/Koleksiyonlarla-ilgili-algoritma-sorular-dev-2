@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+
+namespace Koleksiyonlar_Soru_3
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Bir cümle giriniz: ");
+            string cumle = Console.ReadLine().ToLower();
+
+            char[] sesliler = { 'a', 'e', 'ı', 'i', 'o', 'ö', 'u', 'ü' };
+            List<char> bulunanSesliler = new List<char>();
+
+            foreach (char c in cumle)
+            {
+                if (Array.Exists(sesliler, h => h == c))
+                    bulunanSesliler.Add(c);
+            }
+
+            bulunanSesliler.Sort();
+
+            Console.WriteLine("\nCümlede bulunan sıralı sesli harfler:");
+            foreach (char h in bulunanSesliler)
+                Console.Write(h + " ");
+        }
+    }
+}
