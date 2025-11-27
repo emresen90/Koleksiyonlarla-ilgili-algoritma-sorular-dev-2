@@ -1,0 +1,85 @@
+using System;
+using System.Collections;
+
+namespace Koleksiyonlar_Soru_1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            ArrayList asal = new ArrayList();
+            ArrayList asalOlmayan = new ArrayList();
+
+            int sayi, sayac = 0;
+
+            while (sayac < 20)
+            {
+                Console.Write($"{sayac + 1}. sayıyı giriniz: ");
+                string input = Console.ReadLine();
+
+                // Sayısal kontrol
+                if (!int.TryParse(input, out sayi))
+                {
+                    Console.WriteLine("❌ Lütfen sayısal bir değer giriniz!");
+                    continue;
+                }
+
+                // Pozitif kontrol
+                if (sayi <= 0)
+                {
+                    Console.WriteLine("❌ Lütfen pozitif bir sayı giriniz!");
+                    continue;
+                }
+
+                // Asal kontrolü
+                if (IsAsal(sayi))
+                    asal.Add(sayi);
+                else
+                    asalOlmayan.Add(sayi);
+
+                sayac++;
+            }
+
+            // Büyükten küçüğe sıralama
+            asal.Sort();
+            asal.Reverse();
+
+            asalOlmayan.Sort();
+            asalOlmayan.Reverse();
+
+            Console.WriteLine("\n--- ASAL SAYILAR ---");
+            Yazdir(asal);
+
+            Console.WriteLine("\n--- ASAL OLMAYAN SAYILAR ---");
+            Yazdir(asalOlmayan);
+        }
+
+        // Asal kontrol fonksiyonu
+        static bool IsAsal(int n)
+        {
+            if (n == 1) return false;
+            if (n == 2) return true;
+
+            for (int i = 2; i <= Math.Sqrt(n); i++)
+                if (n % i == 0)
+                    return false;
+
+            return true;
+        }
+
+        // Liste yazdırma + istatistik
+        static void Yazdir(ArrayList liste)
+        {
+            foreach (var item in liste)
+                Console.Write(item + " ");
+
+            Console.WriteLine($"\nEleman Sayısı: {liste.Count}");
+
+            double toplam = 0;
+            foreach (int item in liste)
+                toplam += item;
+
+            Console.WriteLine("Ortalama: " + (liste.Count > 0 ? toplam / liste.Count : 0));
+        }
+    }
+}
